@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   ShieldCheck,
-  Search,
   AlertCircle,
   CheckCircle2,
   Info,
@@ -27,7 +26,7 @@ interface RecordResult {
   details?: string[];
 }
 
-const COMMON_DKIM_SELECTORS = ['google', 'default', 'k1', 'mail', 'mandrill', 'sendgrid'];
+
 
 export default function App() {
   const [domain, setDomain] = useState('');
@@ -36,18 +35,6 @@ export default function App() {
   const [results, setResults] = useState<RecordResult[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchTXT = async (name: string) => {
-    try {
-      const response = await fetch(`https://cloudflare-dns.com/dns-query?name=${name}&type=TXT`, {
-        headers: { 'Accept': 'application/dns-json' }
-      });
-      const data = await response.json();
-      return data.Answer || [];
-    } catch (err) {
-      console.error(`Error fetching TXT for ${name}:`, err);
-      return [];
-    }
-  };
 
   const checkDomain = async () => {
     if (!domain) return;
